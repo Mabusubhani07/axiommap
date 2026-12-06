@@ -16,7 +16,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   }
 
   if (!user) {
-    return <AuthPage embedded />;
+    return <AuthPage />;
   }
 
   return <>{children}</>;

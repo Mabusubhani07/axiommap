@@ -75,6 +75,7 @@ export default function FilesPage() {
   const [projects, setProjects] = useState<ResearchProject[]>([]);
   const [storageUsed, setStorageUsed] = useState(0);
   const [storageQuota, setStorageQuota] = useState(500 * 1024 * 1024);
+  const [maxFileSizeBytes, setMaxFileSizeBytes] = useState(MAX_SIZE_BYTES);
   const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState<string | null>(null);
 
@@ -111,6 +112,9 @@ export default function FilesPage() {
       setFiles(fileRes.files);
       setStorageUsed(fileRes.storageUsedBytes);
       setStorageQuota(fileRes.storageQuotaBytes);
+      if (fileRes.maxFileSizeBytes) {
+        setMaxFileSizeBytes(fileRes.maxFileSizeBytes);
+      }
       setFolders(folderRes.folders);
       setProjects(projectRes.projects);
     } catch (err) {
@@ -153,14 +157,14 @@ export default function FilesPage() {
         continue;
       }
 
-      if (file.size > MAX_SIZE_BYTES) {
+      if (file.size > maxFileSizeBytes) {
         setUploadJobs((prev) => [
           {
             id: jobId,
             name: file.name,
             progress: 0,
             status: 'error',
-            error: 'Exceeds the 25 MB per-file size limit.',
+            error: `Exceeds the ${formatBytes(maxFileSizeBytes)} per-file size limit.`,
           },
           ...prev,
         ]);
@@ -428,7 +432,7 @@ export default function FilesPage() {
           </h2>
           <p className="text-xs sm:text-sm text-white/50 mt-1.5 max-w-xl mx-auto">
             Supports PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, TXT, CSV, PNG, and
-            JPG · Multiple files supported · Up to 25 MB per file
+            JPG · Multiple files supported · Up to {formatBytes(maxFileSizeBytes)} per file
           </p>
 
           <button
