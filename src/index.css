@@ -16,6 +16,16 @@
     color: #ffffff;
     overflow-x: hidden;
   }
+
+  html[data-axiom-theme='midnight'],
+  html[data-axiom-theme='midnight'] body {
+    background-color: #030712;
+  }
+
+  html[data-axiom-theme='deep-slate'],
+  html[data-axiom-theme='deep-slate'] body {
+    background-color: #090d16;
+  }
 }
 
 @layer components {

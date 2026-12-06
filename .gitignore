@@ -11,6 +11,10 @@ dist-ssr/
 .env.*
 !.env.example
 
+# Local SQLite database & private user uploaded files
+server/data/
+server/storage/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

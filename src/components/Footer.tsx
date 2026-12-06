@@ -5,7 +5,13 @@ import { RESEARCH_SOURCES } from '../data/researchSources';
 
 const pageLinks = [
   { label: 'Home', to: '/' },
+  { label: 'Dashboard', to: '/dashboard' },
   { label: 'Explore Research', to: '/explore' },
+  { label: 'My Files', to: '/files' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'Notes', to: '/notes' },
+  { label: 'AI Assistant', to: '/assistant' },
+  { label: 'Downloads', to: '/downloads' },
   { label: 'Features', to: '/features' },
   { label: 'How It Works', to: '/how-it-works' },
   { label: 'About', to: '/about' },
@@ -70,7 +76,7 @@ export function Footer() {
             </p>
             <nav
               aria-label="Footer navigation"
-              className="flex flex-col space-y-3"
+              className="grid grid-cols-2 gap-x-6 gap-y-2.5"
             >
               {pageLinks.map((link) => (
                 <Link
